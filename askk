@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni Yazdım...</title>
+    <style>
+        body { background-color: #050505; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; font-family: 'Georgia', serif; }
+        
+        #start-btn { padding: 15px 40px; font-size: 1.3rem; background: transparent; border: 2px solid #ff1493; color: #ff1493; border-radius: 50px; cursor: pointer; transition: 0.5s; box-shadow: 0 0 15px rgba(255, 20, 147, 0.3); z-index: 100; }
+        #start-btn:hover { background: #ff1493; color: white; box-shadow: 0 0 30px #ff1493; }
+
+        .container { display: none; text-align: center; position: relative; width: 100%; height: 100%; }
+
+        /* Parlayan Neon Çiçek Tasarımı */
+        .flower { position: absolute; bottom: 30%; left: 50%; transform: translateX(-50%); animation: grow 4s ease-out forwards; }
+        .stem { width: 4px; height: 180px; background: linear-gradient(to top, #1a3a16, #4caf50); border-radius: 2px; }
+        
+        .petal { position: absolute; top: -30px; left: -20px; width: 40px; height: 40px; background: #ff1493; border-radius: 50% 50% 0 50%; transform-origin: bottom right; opacity: 0.9; filter: blur(1px); box-shadow: 0 0 20px #ff1493; }
+        .p2 { transform: rotate(72deg); background: #ff69b4; }
+        .p3 { transform: rotate(144deg); background: #ff1493; }
+        .p4 { transform: rotate(216deg); background: #ff69b4; }
+        .p5 { transform: rotate(288deg); background: #ff1493; }
+
+        @keyframes grow { 0% { transform: translateX(-50%) scale(0); opacity: 0; } 100% { transform: translateX(-50%) scale(1); opacity: 1; } }
+
+        #msg { margin-top: 20px; font-size: 1.8rem; color: #fff; text-shadow: 0 0 10px #ff1493, 0 0 20px #ff1493; opacity: 0; animation: fadeIn 2s ease-in 3s forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Arka plan parıltıları */
+        .stars { position: absolute; width: 2px; height: 2px; background: white; border-radius: 50%; box-shadow: 0 0 10px white; animation: twinkle 2s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <button id="start-btn">Sana Bir Hediyem Var ❤️</button>
+
+    <div class="container" id="main-container">
+        <div class="flower">
+            <div class="petal"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div>
+            <div class="stem"></div>
+        </div>
+        <h1 id="msg">Müslüm Gürses - Seni Yazdım...</h1>
+    </div>
+
+    <audio id="muzik" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Arka plana rastgele yıldızlar ekle
+        for (let i = 0; i < 50; i++) {
+            let star = document.createElement('div');
+            star.className = 'stars';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(star);
+        }
+
+        document.getElementById('start-btn').addEventListener('click', function() {
+            this.style.display = 'none';
+            document.getElementById('main-container').style.display = 'block';
+            var audio = document.getElementById('muzik');
+            audio.play();
+        });
+    </script>
+</body>
+</html>
